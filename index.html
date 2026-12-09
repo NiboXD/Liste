@@ -17,6 +17,7 @@ nav { display: flex; flex-wrap: wrap; gap: 18px; margin: 13px 0 23px; color: #d3
 .group + .group { border-top: 1px solid #505050 }
 .group-head { display: flex; align-items: center; gap: 12px; margin-bottom: 8px }
 .group-head p { font-size: 13px }
+.care-note:not(:empty) { margin: 8px 0 10px; padding: 8px 10px; background: #433c2e; border-left: 3px solid #d5b97c; border-radius: 5px; font-size: 13px }
 .group-total { margin-left: auto; align-self: flex-start; padding-top: 4px; white-space: nowrap }
 .item { display: grid; grid-template-columns: minmax(0,1fr) auto minmax(75px,auto); column-gap: 12px; align-items: center; min-height: 42px; border-radius: 8px; padding: 3px 0 }
 .item:hover { background: #3c3c3c }
@@ -69,15 +70,16 @@ button:disabled { opacity: .46; cursor: default }
 <h2 id="order-heading">Deine Bestellung</h2><div class="stats" id="stats" aria-live="polite"></div>
 <div class="toolbar"><button id="copy">Einkaufsliste kopieren</button><button id="reset">Auswahl zurücksetzen</button><button id="all">Alles auswählen</button><button id="clear">Alles abwählen</button></div>
 <div id="status" role="status"></div>
-<p class="note">Planungspreise ohne Versand und Mengenrabatte. Farbfelder sind Näherungswerte. Die Filamentlinks führen zu Hersteller-Kategorien. Produktbilder werden von Händler- und Herstellerseiten geladen. Deine Auswahl wird in diesem Browser gespeichert.</p>
+<p class="note">Planungspreise ohne Versand und Mengenrabatte. Farbfelder sind Näherungswerte. Die Filamentlinks führen zur 1-kg-Produktseite bei Elegoo. Produktbilder werden von Händler- und Herstellerseiten geladen. Deine Auswahl wird in diesem Browser gespeichert.</p>
 </section></main><script>
-const data=[];function add(group,name,price,desc,url='',extra={}){data.push({group,name,price,desc,url,initial:1,...extra})}
+const data=[];function add(group,name,price,desc,url='',extra={}){data.push({group,name,price,desc,url,initial:0,...extra})}
 add('Hotends','Elegoo Hotend-Kit 0,4 / 0,6 / 0,8 mm',39.99,'Alltag, größere Bauteile und schnelle Drucke.','https://de.elegoo.com/products/0-4mm-0-6mm-0-8mm-all-in-one-hotends-kit-for-centauri-2-series');add('Hotends','Elegoo Hotend 0,2 mm',19.99,'Feine Details und Miniaturen.','https://de.elegoo.com/products/0-2-mm-assembled-extruder-hotend-kit');
 add('Filamentpflege','SUNLU FilaDryer S2 Schwarz',43.99,'Trocknet eine Filamentrolle.','https://de.store.sunlu.com/products/neue-version-sunlu-filatrockner-s2');add('Filamentpflege','Vacbird 30 Beutel + elektrische Pumpe',36.29,'Vakuumlagerung für übliche 1-kg-Spulen.','https://www.amazon.de/dp/B0GD7M2JLK');add('Filamentpflege','Silicagel Orange 1 kg',11.89,'Regenerierbares Trockenmittel.','https://www.ebay.de/itm/820009330733');
 add('Werkzeuge','Digitaler Messschieber 150 mm',26.65,'Bauteile präzise vermessen.','https://www.roboter-bausatz.de/p/digitaler-messschieber-schieblehre-150mm');add('Werkzeuge','Entgrater + 10 Ersatzklingen',7,'Brim und scharfe Kanten entfernen.','https://3ddruckshopnord.de/entgrater_kunststoff_10_klingen');add('Werkzeuge','Mini-Zangenset, 4-teilig',8.98,'Supports greifen und Filament schneiden.','https://leds-and-more.de/4-teiliges-Set-aus-Mini-Zangen-inkl-Seitenschneider');add('Werkzeuge','Revell Mini-Nadelfeilenset',5.39,'Sechs Feilen zur Nachbearbeitung.','https://www.modellbau-berlinski.de/allgemeines-zubehoer/werkzeug/feilen/mini-nadelfeilen-set-_6');add('Werkzeuge','UHU Sekundenkleber Minis Gel',2.79,'Mehrteilige Drucke verkleben.','https://www.mueller.de/p/uhu-sekundenkleber-blitzschnell-minis-gel-450841/');for(const n of [400,600,1200])add('Werkzeuge','Nassschleifpapier P'+n,2,'Oberflächen nachbearbeiten. Richtpreis.');add('Düsenreinigung','3DJake Düsen-Reinigungsset',6.99,'Bürste, Nadeln und Pinzette.','https://www.3djake.de/3djake/duesen-reinigungsset');add('Düsenreinigung','Glatte Reinigungsnadeln 0,15 mm',3,'Für 0,2-mm-Düse; keine abrasiven Feilen verwenden. Richtpreis.');
-function filament(group,price,desc,url,colors){for(const [name,hex,later] of colors)add(group,name,price,desc,url,{hex,filament:true,initial:later?0:1,later:!!later})}
-const pla='https://de.elegoo.com/collections/pla';filament('PETG HF',12.99,'Funktionale Teile, Gehäuse und Halterungen.','https://de.elegoo.com/collections/petg',[['Schwarz','#171717'],['Weiß','#fff'],['Grün','#169b45']]);filament('TPU 95A',17.99,'Flexible Teile und Dämpfer; geeignete externe Zuführung nutzen.','https://de.elegoo.com/collections/tpu-filaments',[['Schwarz','#171717'],['Weiß','#fff']]);filament('PLA Matt',17.99,'Matte Figuren und Dekoration.',pla,[['Schwarz','#171717'],['Weiß','#fff'],['Lavender Purple','#aa91d9']]);filament('PLA Plus',13.99,'Zähes Alltagsmaterial für Modelle und Mehrfarbdrucke.',pla,[['Gelb','#f5d51c'],['Orange','#f58b24'],['Braun','#805333'],['Holzfarbe','#b48d62'],['Pink','#ed9db6'],['Lila','#7643a8'],['Translucent','#e6e9e7'],['Himmelblau','#69bce8'],['Seegrün','#168d85'],['Spacegrau','#55595d'],['Schwarz','#171717',1],['Weiß','#fff',1],['Grau','#929292',1],['Neon Green','#39df24',1],['Dunkelblau','#24468b',1],['Rot','#d92b2b',1],['Beige','#e4d3ae',1]]);
-const money=n=>n.toLocaleString('de-DE',{style:'currency',currency:'EUR'});let q=data.map(d=>d.initial);try{const saved=JSON.parse(localStorage.getItem('print-plan-v1'));if(Array.isArray(saved)&&saved.length===q.length&&saved.every(n=>Number.isInteger(n)&&n>=0&&n<=999))q=saved}catch{};
+function filament(group,price,desc,url,colors){for(const [name,hex,later] of colors)add(group,name,price,desc,url,{hex,filament:true,later:!!later})}
+const clearSwatch='conic-gradient(#eee 25%, #aaa 0 50%, #eee 0 75%, #aaa 0) 0 0 / 10px 10px';
+filament('PETG HF',12.99,'Funktionale Teile, Gehäuse und Halterungen.','https://de.elegoo.com/products/petg-hf',[['Schwarz','#171717'],['Weiß','#fff'],['Grau','#929292'],['Rot','#d92b2b'],['Blau','#3861a4'],['Grün','#169b45'],['Gelb','#f5d51c'],['Orange','#f58b24'],['Braun','#805333'],['Beige','#e4d3ae'],['Transparent',clearSwatch],['Spacegrau','#55595d']]);filament('TPU 95A',17.99,'Flexible Teile und Dämpfer; geeignete externe Zuführung nutzen.','https://de.elegoo.com/products/tpu-filament-1-75mm-colored-1kg',[['Schwarz','#171717'],['Weiß','#fff'],['Transparent',clearSwatch],['Rot','#d92b2b'],['Blau','#3861a4'],['Grün','#169b45'],['Grau','#929292']]);filament('PLA Matt',17.99,'Matte Figuren und Dekoration.','https://de.elegoo.com/products/pla-matte-filament-1-75mm-colored-1kg',[['Matte Black','#171717'],['Matte White','#fff'],['Schiefergrau','#646970'],['Ruby Red','#a32f46'],['Navy Blue','#263655'],['Ice Blue','#aad7e6'],['Teal Green','#168d85'],['Mint Green','#91d4b8'],['Sunshine Yellow','#f5ce51'],['Lavender Purple','#aa91d9'],['Sakura Pink','#efafc3'],['Beige','#e4d3ae'],['Erdbraun','#795b46'],['Orange','#e6874c']]);filament('PLA Plus',13.99,'Zähes Alltagsmaterial für Modelle und Mehrfarbdrucke.','https://de.elegoo.com/products/elegoo-pla-plus-3d-printer-filament-1-75mm-colored-1kg',[['Gelb','#f5d51c'],['Orange','#f58b24'],['Braun','#805333'],['Holzfarbe','#b48d62'],['Pinke','#ed9db6'],['Lila','#7643a8'],['Translucent',clearSwatch],['Himmelblau','#69bce8'],['Seegrün','#168d85'],['Spacegrau','#55595d'],['Schwarz','#171717',1],['Weiß','#fff',1],['Grau','#929292',1],['Neon Green','#39df24',1],['Dunkelblau','#24468b',1],['Rot','#d92b2b',1],['Beige','#e4d3ae',1]]);
+const money=n=>n.toLocaleString('de-DE',{style:'currency',currency:'EUR'});let q=data.map(d=>d.initial);try{const saved=JSON.parse(localStorage.getItem('print-plan-v2'));if(Array.isArray(saved)&&saved.length===q.length&&saved.every(n=>Number.isInteger(n)&&n>=0&&n<=999))q=saved}catch{};
 const images = {
   "0": "https://elegoofrance.fr/cdn/shop/files/Elegoo-CCCC2-KitdeTetesd_Impression_HotendsKit_-TailleMultiples-3pcs.jpg?v=1779086054",
   "1": "https://www.123-3d.nl/image/Elegoo_Assembled_Extruder_Hotend_Kit_for_Centauri_series_-_02_mm_50.204.0139_DAR02413_m2_big.jpg",
@@ -119,14 +121,16 @@ for (const [isFilament, id, label] of [[true, 'filamente', 'Filamentauswahl'], [
     const first = data.find(d => d.group === group);
     const section = document.createElement('section');
     section.className = 'group';
+    if (group === 'Filamentpflege') section.id = 'filamentpflege';
     section.innerHTML = `
       <div class="group-head">
         ${isFilament ? `<a href="${first.url}" target="_blank" rel="noopener noreferrer" aria-label="${group} beim Hersteller">${thumbnail(group, group)}</a>` : ''}
         <div><h3>${group}</h3>
         ${isFilament ? `<p class="muted">${money(first.price)} pro kg · ${first.desc}
-          <a href="${first.url}" target="_blank" rel="noopener noreferrer">Hersteller-Kategorie ↗</a></p>` : ''}</div>
+          <a href="${first.url}" target="_blank" rel="noopener noreferrer">Produktseite bei Elegoo ↗</a></p>` : ''}</div>
         <strong class="group-total" data-group="${group}"></strong>
-      </div>`;
+      </div>
+      ${['PETG HF','TPU 95A'].includes(group) ? `<div class="care-note" role="status" data-care="${group}"></div>` : ''}`;
     panel.append(section);
     data.forEach((d, i) => {
       if (d.group !== group) return;
@@ -149,6 +153,20 @@ for (const [isFilament, id, label] of [[true, 'filamente', 'Filamentauswahl'], [
 
 
 function totals(){let a=0,f=0,k=0;data.forEach((d,i)=>{if(d.filament){f+=d.price*q[i];k+=q[i]}else a+=d.price*q[i]});return {a,f,k}}
-function render(){const {a,f,k}=totals();document.querySelector('#stats').innerHTML=[['Filamentmenge',k+' kg'],['Filamentkosten',money(f)],['Zubehörpreis',money(a)],['Gesamtbestellung',money(a+f)]].map(([l,v])=>`<div class="stat"><small>${l}</small><strong>${v}</strong></div>`).join('');data.forEach((d,i)=>{document.querySelector('#item'+i).classList.toggle('off',!q[i]);document.querySelector(`[data-toggle="${i}"]`).checked=q[i]>0;document.querySelector('#q'+i).textContent=q[i];document.querySelector('#p'+i).textContent=money(d.price*q[i]);document.querySelector(`[data-minus="${i}"]`).disabled=!q[i]});document.querySelectorAll('[data-group]').forEach(el=>el.textContent=money(data.reduce((s,d,i)=>s+(d.group===el.dataset.group?d.price*q[i]:0),0)));try{localStorage.setItem('print-plan-v1',JSON.stringify(q))}catch{}}
+function updateCare() {
+  for (const note of document.querySelectorAll('[data-care]')) {
+    const group = note.dataset.care;
+    const active = data.some((d, i) => d.group === group && q[i] > 0);
+    const message = active
+      ? `<strong>${group} · Filamentpflege</strong> Trockne das Filament vor dem Druck bei Bedarf und lagere es luftdicht. Ein Filamenttrockner hilft beim Trocknen, Vakuumbeutel und Silicagel halten die Rolle bei der Lagerung trocken. <a href="#filamentpflege">Zur Filamentpflege ↓</a>`
+      : '';
+    if (note.dataset.active !== String(active)) {
+      note.dataset.active = String(active);
+      note.innerHTML = message;
+    }
+  }
+}
+
+function render(){const {a,f,k}=totals();document.querySelector('#stats').innerHTML=[['Filamentmenge',k+' kg'],['Filamentkosten',money(f)],['Zubehörpreis',money(a)],['Gesamtbestellung',money(a+f)]].map(([l,v])=>`<div class="stat"><small>${l}</small><strong>${v}</strong></div>`).join('');data.forEach((d,i)=>{document.querySelector('#item'+i).classList.toggle('off',!q[i]);document.querySelector(`[data-toggle="${i}"]`).checked=q[i]>0;document.querySelector('#q'+i).textContent=q[i];document.querySelector('#p'+i).textContent=money(d.price*q[i]);document.querySelector(`[data-minus="${i}"]`).disabled=!q[i]});document.querySelectorAll('[data-group]').forEach(el=>el.textContent=money(data.reduce((s,d,i)=>s+(d.group===el.dataset.group?d.price*q[i]:0),0)));updateCare();try{localStorage.setItem('print-plan-v2',JSON.stringify(q))}catch{}}
 catalog.addEventListener('change',e=>{if(e.target.dataset.toggle!==undefined){let i=+e.target.dataset.toggle;q[i]=e.target.checked?1:0;render()}});catalog.addEventListener('click',e=>{let b=e.target.closest('button');if(!b)return;if(b.dataset.plus!==undefined){let i=+b.dataset.plus;q[i]=Math.min(999,q[i]+1)}else if(b.dataset.minus!==undefined){let i=+b.dataset.minus;q[i]=Math.max(0,q[i]-1)}render()});document.querySelector('#reset').onclick=()=>{q=data.map(d=>d.initial);render()};document.querySelector('#all').onclick=()=>{q=q.map(n=>Math.max(1,n));render()};document.querySelector('#clear').onclick=()=>{q=q.map(()=>0);render()};document.querySelector('#copy').onclick=async()=>{const {a,f,k}=totals();const text=data.map((d,i)=>q[i]?`${q[i]} × ${d.group} – ${d.name}: ${money(q[i]*d.price)}${d.url?'\n'+d.url:''}`:'').filter(Boolean).join('\n')+`\n\nZubehör: ${money(a)}\nFilament: ${money(f)} (${k} kg)\nGesamt: ${money(a+f)}`;try{await navigator.clipboard.writeText(text);document.querySelector('#status').textContent='Einkaufsliste kopiert.'}catch{const t=document.createElement('textarea');t.value=text;document.querySelector('#status').replaceChildren(t);t.select()}};render();
 </script></body></html>
